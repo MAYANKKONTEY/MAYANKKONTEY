@@ -90,7 +90,3 @@
 <p align="center">
   <img src="./assets/footer.svg" width="100%" alt="Ship it, every single day. AI engineering, anime, video edits, build in public.">
 </p>
-
-<p align="center">
-  <a href="https://visitcount.itsvg.in"><img src="https://visitcount.itsvg.in/api?id=mayankkontey1&icon=6&color=12" alt="Profile visits"></a>
-</p>
