@@ -1,7 +1,7 @@
 <!-- Profile README for @MAYANKKONTEY. All artwork in ./assets is original, animated SVG with embedded fonts. -->
 
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Hi, I'm Mayank Kontey. Building in public. AI engineer in progress, anime fan, video editor, B.Tech class of 2029. An animated night sky with shooting stars over a city, and a pixel robot on a rooftop.">
+  <img src="./assets/hero.svg" width="100%" alt="Hi, I'm Mayank Kontey. Building in public. AI engineer in progress, CLAUDE & OPENAI fan, CODE editor, B.Tech class of 2029. An animated night sky with shooting stars over a city, and a pixel robot on a rooftop.">
 </p>
 
 <p align="center">
