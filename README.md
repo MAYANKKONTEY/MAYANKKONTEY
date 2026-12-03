@@ -8,7 +8,7 @@
   <a href="https://www.linkedin.com/in/mayank-kontey-312770370/"><img src="https://img.shields.io/badge/LINKEDIN-B4A2FF?style=for-the-badge&logo=linkedin&logoColor=0D1117" alt="LinkedIn"></a>
   <a href="https://youtube.com/@Mayankkontey"><img src="https://img.shields.io/badge/YOUTUBE-FFA200?style=for-the-badge&logo=youtube&logoColor=0D1117" alt="YouTube"></a>
   <a href="https://instagram.com/MAYANKKONTEY"><img src="https://img.shields.io/badge/INSTAGRAM-E7BC91?style=for-the-badge&logo=instagram&logoColor=0D1117" alt="Instagram"></a>
-  <a href="https://x.com/mayankkontey"><img src="https://img.shields.io/badge/X-F2EFE9?style=for-the-badge&logo=x&logoColor=0D1117" alt="X"></a>
+  <a href="https://x.com/MayankQuantum"><img src="https://img.shields.io/badge/X-F2EFE9?style=for-the-badge&logo=x&logoColor=0D1117" alt="X"></a>
   <a href="mailto:mayankkontey@gmail.com"><img src="https://img.shields.io/badge/EMAIL-80B918?style=for-the-badge&logo=gmail&logoColor=0D1117" alt="Email"></a>
 </p>
 
