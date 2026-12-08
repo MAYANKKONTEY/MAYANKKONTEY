@@ -57,7 +57,7 @@
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=MAYANKKONTEY&layout=compact&border_radius=20&bg_color=0D1117&title_color=FF7B00&text_color=F2EFE9&border_color=2A2F3A&custom_title=Languages%20by%20repo" width="49%" alt="Languages by repository">
 </p>
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=MAYANKKONTEY&background=0D1117&border=2A2F3A&border_radius=20&stroke=2A2F3A&ring=7C5CFF&fire=FF7B00&currStreakNum=F2EFE9&sideNums=F2EFE9&currStreakLabel=FF7B00&sideLabels=B4A2FF&dates=A3A0AD" width="100%" alt="Contribution streak">
+  <img src="https://streak-stats.demolab.com?user=MAYANKKONTEY&timezone=Asia/Kolkata&background=0D1117&border=2A2F3A&border_radius=20&stroke=2A2F3A&ring=7C5CFF&fire=FF7B00&currStreakNum=F2EFE9&sideNums=F2EFE9&currStreakLabel=FF7B00&sideLabels=B4A2FF&dates=A3A0AD" width="100%" alt="Contribution streak">
 </p>
 <p align="center">
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=MAYANKKONTEY&bg_color=0D1117&color=F2EFE9&line=FF7B00&point=B4A2FF&area=true&area_color=7C5CFF&hide_border=false&border_color=2A2F3A&radius=20&custom_title=Contributions" width="100%" alt="Contribution graph">
