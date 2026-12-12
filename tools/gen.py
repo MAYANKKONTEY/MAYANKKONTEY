@@ -273,7 +273,7 @@ def header(n, em, rest, c1, c2, ink, accent):
     save(f"h{n}.svg", W, H, b, f"0{n} {em} {rest}", 70)
 
 # ---------------------------------------------------------------- project cards (one theme each)
-def card(file, title, lines, tag, theme):
+def card(file, title, lines, tag, theme, logo=None):
     W, H = 620, 340
     live = tag.endswith("*")
     tag = tag.rstrip("*").strip()
@@ -290,6 +290,9 @@ def card(file, title, lines, tag, theme):
     else:
         tex, key, ts, fg, acc = texture("knit", W, H, SPRING[0], "#064733", 24, .7), "groovy", 66, CREAM, SPRING[8]
         art = f'<g class="spin">{C(542, 78, 46, "#111A16")}{C(542, 78, 30, "none", "stroke=\'#2C3B34\' stroke-width=\'3\' stroke-dasharray=\'40 14\'")}{C(542, 78, 17, SPRING[8])}{C(542, 66, 4, SPRING[0])}</g>'
+    if logo:
+        data = base64.b64encode(open(logo, "rb").read()).decode()
+        art = f'<g class="float"><image href="data:image/svg+xml;base64,{data}" x="482" y="30" width="100" height="100"/></g>'
     b = bg(W, H, tex) + art
     b += T(title, key, fit(title, key, ts, 420), 38, 112, fg)
     for i, ln in enumerate(lines):
@@ -401,8 +404,8 @@ def route():
              ("MAR 2026", "C and DSA practice", "the 365-day log starts in June"),
              ("SEP 2026", "Ganesha: The Divine Quest", "browser runner; art, sound and levels made in code"),
              ("OCT 2026", "IssueLens", "GitHub issue guide on Gemma 4, built for a hackathon demo"),
-             ("NOV 2026", "CHOUDHARY OS, repo-launcher, Kontey Insights", "a campaign site, a Claude skill, an analytics extension"),
-             ("NOW", "Building in public", "konteyCodey, ReNWire and what ships next"),
+             ("NOV 2026", "CHOUDHARY OS and repo-launcher", "a campaign site and a Claude skill"),
+             ("NOW", "Building in public", "konteyCodey, ReNWire, KonteySocial and more"),
              ("2027", "Goal: Google Summer of Code", "next stop")]
     b += P("M110 190 V700", extra=f'stroke="{DESERT[0]}" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"')
     for i, (when, what, note) in enumerate(stops):
@@ -415,7 +418,7 @@ def route():
     b += P("M960 760 Q1100 670 1280 700 V760Z", DESERT[6]) + pampas(1120, 710, 1.15, 4) + pampas(1210, 730, .8, 9)
     b += P("M1040 640 q-42 40 -30 90 q6 30 62 30 q56 0 62 -30 q12 -50 -30 -90 q-6 -18 4 -30 h-72 q10 12 4 30Z", DESERT[1])
     b += f'<g class="float">{cat(952, 300, .8, head=DESERT[0], ink=DESERT[9], lens1=DESERT[5], lens2=DESERT[8], uid="r")}</g>'
-    save("route-v3.svg", W, H, b, "The road so far. " + " ".join(f"{a}: {c}." for a, c, _ in stops))
+    save("route-v4.svg", W, H, b, "The road so far. " + " ".join(f"{a}: {c}." for a, c, _ in stops))
 
 # ---------------------------------------------------------------- footer (houndstooth + marquee)
 def footer():
@@ -445,7 +448,8 @@ header(4, "my", "route", "#F3D5B5", "#E7BC91", DESERT[9], DESERT[6])
 header(5, "live", "stats", "#BFD6F6", "#9DBDEB", OCEAN[0], NEON[6])
 header(6, "say", "hello", "#1D6B4A", "#0F4A33", CREAM, "#55A630")
 card("c-issuelens.svg", "IssueLens", ["Paste a GitHub issue, get a beginner", "contribution guide from the real code"], "PYTHON / GEMMA 4 *", "orbit")
-card("c-insights.svg", "Kontey Insights", ["Chrome extension for creator analytics:", "engagement, best times, top posts"], "MANIFEST V3 / IN PROGRESS", "boho")
+card("c-konteysocial.svg", "KonteySocial", ["Post, schedule and grow on Instagram", "from your computer. Free, open source"], "CHROME EXTENSION / MIT", "boho",
+     logo=os.path.join(os.path.dirname(os.path.abspath(__file__)), "konteysocial-logo.svg"))
 featured()
 telemetry(); route(); footer()
 for args in [("linkedin", "LinkedIn", OCEAN[2], CREAM), ("youtube", "YouTube", NEON[0], CREAM), ("instagram", "Instagram", NEON[2], CREAM),

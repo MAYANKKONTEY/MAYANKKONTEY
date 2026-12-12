@@ -15,7 +15,7 @@
 <img src="./assets/h1.svg" width="100%" alt="01 Whoami">
 
 <p align="center">
-  <img src="./assets/neofetch-v2.svg" width="100%" alt="neofetch for mayank@kontey. OS: Programmer. Host: building in public. Uptime: shipping since Feb 2026. Kernel: AI engineering. Code: TypeScript, Python, JavaScript, C++, Swift. Stack: React, Expo, Supabase, Streamlit. AI: Claude API, Gemma, RAG, MCP. Builds: Chrome extensions, apps, AI tools. Latest: konteyCodey, ReNWire. Motto: Complex in. Clear out. GitHub: 36 public repos, 148 commits in 2026.">
+  <img src="./assets/neofetch-v3.svg" width="100%" alt="neofetch for mayank@kontey. OS: Programmer. Host: building in public. Uptime: shipping since Feb 2026. Kernel: AI engineering. Code: TypeScript, Python, JavaScript, C++, Swift. Stack: React, Expo, Supabase, Streamlit. AI: Claude API, Gemma, RAG, MCP. Builds: Chrome extensions, apps, AI tools. Latest: KonteySocial, konteyCodey, ReNWire. Motto: Complex in. Clear out. GitHub: 36 public repos, 148 commits in 2026.">
 </p>
 
 <img src="./assets/h2.svg" width="100%" alt="02 selected work">
@@ -28,7 +28,7 @@
 </p>
 <p align="center">
   <a href="https://github.com/MAYANKKONTEY/issue-lens-helpe"><img src="./assets/c-issuelens.svg" width="49%" alt="IssueLens. Paste a GitHub issue, get a beginner contribution guide from the real code. Python and Gemma 4. Live."></a>
-  <img src="./assets/c-insights.svg" width="49%" alt="Kontey Insights. A Chrome extension for creator analytics: engagement, best posting times and top posts. Manifest V3, in progress.">
+  <a href="https://github.com/MAYANKKONTEY/KonteySocial"><img src="./assets/c-konteysocial.svg" width="49%" alt="KonteySocial. A free, open-source Chrome extension to post, schedule and grow on Instagram from your computer."></a>
 </p>
 
 <p align="center">
@@ -51,7 +51,7 @@
 <img src="./assets/h4.svg" width="100%" alt="04 my route">
 
 <p align="center">
-  <img src="./assets/route-v3.svg" width="100%" alt="The route so far. Feb 2026 first commit. Mar 2026 C and DSA practice. Sep 2026 Ganesha game. Oct 2026 IssueLens. Nov 2026 tools and skills. Now building in public. 2027 goal: Google Summer of Code.">
+  <img src="./assets/route-v4.svg" width="100%" alt="The route so far. Feb 2026 first commit. Mar 2026 C and DSA practice. Sep 2026 Ganesha game. Oct 2026 IssueLens. Nov 2026 CHOUDHARY OS and repo-launcher. Now building in public. 2027 goal: Google Summer of Code.">
 </p>
 
 <img src="./assets/h5.svg" width="100%" alt="05 live stats">
