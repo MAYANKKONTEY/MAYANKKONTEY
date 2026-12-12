@@ -1,7 +1,7 @@
 <!-- Profile README for @MAYANKKONTEY. All artwork in ./assets is original SVG: text outlined as paths, textures generated in code. -->
 
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Hi, I'm Mayank Kontey. Building in public. AI engineer in progress, CLAUDE & OPENAI fan, CODE editor, B.Tech class of 2029. A cat in retro glasses with a disco ball and a record player.">
+  <img src="./assets/hero-v2.svg" width="100%" alt="Hi, I'm Mayank Kontey. AI engineer in progress, building in public, B.Tech class of 2029. An animated cat in retro glasses with a spinning record and a disco ball.">
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 </p>
 <p align="center">
   <a href="https://github.com/MAYANKKONTEY/issue-lens-helpe"><img src="./assets/c-issuelens.svg" width="49%" alt="IssueLens. Paste a GitHub issue, get a beginner contribution guide from the real code. Python and Gemma 4. Live."></a>
-  <a href="https://github.com/MAYANKKONTEY/LinkedIn-post-automation"><img src="./assets/c-linkedin.svg" width="49%" alt="LinkedIn agent. Finds AI news, writes a post in my voice, makes the image, posts at 1 PM. Claude Code and MCP."></a>
+  <img src="./assets/c-insights.svg" width="49%" alt="Kontey Insights. A Chrome extension for creator analytics: engagement, best posting times and top posts. Manifest V3, in progress.">
 </p>
 
 <p align="center">
@@ -51,7 +51,7 @@
 <img src="./assets/h4.svg" width="100%" alt="04 my route">
 
 <p align="center">
-  <img src="./assets/route.svg" width="100%" alt="The route so far. Feb 2026 first commit. Mar 2026 C and DSA practice. Sep 2026 Ganesha game. Oct 2026 IssueLens. Nov 2026 agents and skills. Now B.Tech, class of 2029. 2027 goal: Google Summer of Code.">
+  <img src="./assets/route-v2.svg" width="100%" alt="The route so far. Feb 2026 first commit. Mar 2026 C and DSA practice. Sep 2026 Ganesha game. Oct 2026 IssueLens. Nov 2026 tools and skills. Now B.Tech, class of 2029. 2027 goal: Google Summer of Code.">
 </p>
 
 <img src="./assets/h5.svg" width="100%" alt="05 live stats">

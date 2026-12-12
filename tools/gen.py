@@ -180,25 +180,85 @@ def disco(cx, cy, r):
             tiles.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a,b in pts)}" fill="{col}" stroke="#0B3B2A" stroke-width="1"{tw}/>')
     return f'<line x1="{cx}" y1="0" x2="{cx}" y2="{cy-r}" stroke="{CREAM}" stroke-width="3"/>' + "".join(tiles)
 
-# ---------------------------------------------------------------- hero (Groovy + Spring Green + satin)
+# ---------------------------------------------------------------- hero: fully animated
+HERO_CSS = """<style>
+.drop{animation:drop .8s cubic-bezier(.2,1.6,.4,1) both}
+.wave{animation:wave 3.6s ease-in-out infinite}
+.swing{animation:swing 4s ease-in-out infinite}
+.nod{animation:nod .9s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.disc{animation:spin 2.4s linear infinite}
+.note{animation:note 3s ease-out infinite}
+.eq{animation:eq .9s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.say{animation:say 9s infinite}
+.tide{animation:tide 6s linear infinite}
+.glint{animation:glint 3s ease-in-out infinite}
+.beam{animation:beam 6s ease-in-out infinite}
+.pulse{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes drop{from{transform:translateY(-260px);opacity:0}}
+@keyframes wave{0%,40%,100%{transform:none}20%{transform:translateY(-16px)}}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes nod{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-10px)}}
+@keyframes note{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(70px,-210px) rotate(20deg);opacity:0}}
+@keyframes eq{50%{transform:scaleY(.2)}}
+@keyframes say{0%,30%{opacity:1;transform:none}33%,97%{opacity:0;transform:translateY(12px)}100%{opacity:1}}
+@keyframes tide{to{transform:translateX(-320px)}}
+@keyframes glint{0%,55%{transform:translateX(0)}80%,100%{transform:translateX(150px)}}
+@keyframes beam{0%,100%{transform:rotate(-12deg);opacity:.05}50%{transform:rotate(12deg);opacity:.16}}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.3}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>"""
+
+def note(x, y, fill, delay):
+    return (f'<g class="note" opacity="0" style="animation-delay:{delay}s"><ellipse cx="{x}" cy="{y}" rx="11" ry="8" fill="{fill}"/>'
+            f'<path d="M{x+9} {y} v-36 q18 4 16 22 q-4 -10 -16 -10" fill="{fill}" stroke="{fill}" stroke-width="3"/></g>')
+
 def hero():
     W, H = 1280, 640
-    b = bg(W, H, texture("satin", W, H, "#00664C", "#12543A", 3, .85))
-    for i, col in enumerate([SPRING[9], SPRING[6], SPRING[4], SPRING[2], SPRING[1]]):   # stacked capsules
-        b += R(-60, 540 + i*24, W+120, 120, col, 60)
-    b += disco(1150, 135, 82)
-    # record player corner
+    b = HERO_CSS + bg(W, H, texture("satin", W, H, "#00664C", "#12543A", 3, .85))
+    for i, (deg, col) in enumerate([(34, SPRING[9]), (58, "#FFFFFF"), (12, SPRING[6])]):   # light beams from the ball
+        b += (f'<g transform="translate(1150 135)"><g class="beam" opacity=".06" style="animation-delay:{i*1.7}s">'
+              f'<g transform="rotate({deg})"><path d="M0 0 L-90 760 L40 760Z" fill="{col}"/></g></g></g>')
+    for i, col in enumerate([SPRING[9], SPRING[6], SPRING[4], SPRING[2], SPRING[1]]):        # rolling stripes
+        y = 548 + i*22
+        wave = f"M-320 {y} " + "q80 -22 160 0 t160 0 " * 7 + f"V{H+40} H-320Z"
+        b += f'<g class="tide" style="animation-duration:{9-i}s">{P(wave, col)}</g>'
+    b += f'<g transform="translate(1150 0)"><g class="swing"><g transform="translate(-1150 0)">{disco(1150, 135, 82)}</g></g></g>'
+    random.seed(3)
+    for i in range(26):                                                                     # disco light dots
+        b += C(random.randint(30, 1250), random.randint(25, 520), random.choice([3, 4, 6]), random.choice([SPRING[9], "#FFFFFF", SPRING[6]]),
+               f'class="pulse" opacity=".55" style="animation-delay:{random.random()*1.6:.2f}s"')
+    # record
     b += C(940, 470, 160, "#111A16") + "".join(C(940, 470, r, "none", 'stroke="#2C3B34" stroke-width="2"') for r in (140, 118, 96))
-    b += f'<g class="spin">{C(940, 470, 62, SPRING[8])}{C(940, 470, 62, "none", "stroke=\'#007F5F\' stroke-width=\'8\' stroke-dasharray=\'60 40\'")}</g>' + C(940, 470, 8, "#111A16")
-    b += f'<g class="float">{cat(822, 190, 1.2, lens1="#BFD200", lens2="#007F5F", uid="h")}</g>'
+    b += ('<g transform="translate(940 470)"><g class="disc">'
+          + "".join(f'<path d="M0 0 L{150*math.cos(t-.16):.1f} {150*math.sin(t-.16):.1f} A150 150 0 0 1 {150*math.cos(t+.16):.1f} {150*math.sin(t+.16):.1f}Z" fill="#FFFFFF" opacity=".09"/>' for t in (0.3, 3.44))
+          + C(0, 0, 62, SPRING[8]) + C(0, 0, 44, "none", 'stroke="#007F5F" stroke-width="9" stroke-dasharray="70 30"') + C(0, -30, 8, "#F72585") + '</g></g>'
+          + C(940, 470, 8, "#111A16"))
+    for i, (x, col) in enumerate([(1085, SPRING[9]), (1140, CREAM), (1105, "#F72585"), (1165, SPRING[6])]):
+        b += note(x, 500, col, i*.75)
+    # cat: nods to the beat, with a glint crossing the glasses
+    lens = '<clipPath id="lens"><rect x="863" y="286" width="67" height="48" rx="15"/><rect x="954" y="286" width="67" height="48" rx="15"/></clipPath>'
+    shine = f'<g clip-path="url(#lens)"><g class="glint"><path d="M835 340 L872 280 L892 280 L855 340Z" fill="#FFFFFF" opacity=".75"/></g></g>'
+    b += lens + f'<g class="nod">{cat(822, 190, 1.2, lens1="#BFD200", lens2="#007F5F", uid="h")}{shine}</g>'
+    # name: letters drop in, then ripple
     b += T("hi, I'm", "italic", 52, 76, 110, SPRING[9])
-    for i, word in enumerate(["MAYANK", "KONTEY"]):
-        s = fit(word, "groovy", 190, 700)
-        b += T(word, "groovy", s, 76, 270 + i*165, "#0B3B2A", extra='transform="translate(7 8)" opacity=".55"')
-        b += T(word, "groovy", s, 70, 270 + i*165, CREAM)
-    b += R(76, 466, 670, 46, "#0B3B2A", 23) + T("AI ENGINEER IN PROGRESS  /  BUILDING IN PUBLIC  /  '29", "monob", 17, 411, 495, SPRING[9], "middle")
+    n = 0
+    for row, word in enumerate(["MAYANK", "KONTEY"]):
+        size = fit(word, "groovy", 190, 700)
+        x, y = 70.0, 270 + row*165
+        for ch in word:
+            letter = T(ch, "groovy", size, x, y, "#0B3B2A", extra='transform="translate(7 8)" opacity=".55"') + T(ch, "groovy", size, x, y, CREAM)
+            b += f'<g class="drop" style="animation-delay:{n*.08:.2f}s"><g class="wave" style="animation-delay:{1.6 + n*.1:.2f}s">{letter}</g></g>'
+            x += width(ch, "groovy", size)
+            n += 1
+    b += R(76, 466, 670, 46, "#0B3B2A", 23)
+    for i, line in enumerate(["AI ENGINEER IN PROGRESS", "BUILDING IN PUBLIC", "B.TECH, CLASS OF 2029"]):
+        hidden = ' opacity="0"' if i else ""
+        b += f'<g class="say"{hidden} style="animation-delay:{i*3 - (9 if i else 0)}s">{T(line, "monob", 20, 411, 496, SPRING[9], "middle")}</g>'
+    for i in range(5):
+        for x0 in (104, 678):
+            b += R(x0 + i*10, 476, 6, 26, SPRING[6], 3, f'class="eq" style="animation-delay:{(i*.17) % .9:.2f}s"')
     b += star(770, 92, 26, SPRING[9]) + star(806, 140, 12, CREAM, .8) + star(1220, 330, 20, SPRING[8], 1.4)
-    save("hero.svg", W, H, b, "Hi, I'm Mayank Kontey. AI engineer in progress, building in public, B.Tech class of 2029. A cat in retro glasses with a disco ball and a record player.")
+    save("hero-v2.svg", W, H, b, "Hi, I'm Mayank Kontey. AI engineer in progress, building in public, B.Tech class of 2029. An animated cat in retro glasses with a spinning record and a disco ball.")
 
 # ---------------------------------------------------------------- section labels (serif on paper)
 def header(n, em, rest, c1, c2, ink, accent):
@@ -333,7 +393,7 @@ def route():
              ("MAR 2026", "C and DSA practice", "the 365-day log starts in June"),
              ("SEP 2026", "Ganesha: The Divine Quest", "browser runner; art, sound and levels made in code"),
              ("OCT 2026", "IssueLens", "GitHub issue guide on Gemma 4, built for a hackathon demo"),
-             ("NOV 2026", "CHOUDHARY OS, LinkedIn agent, repo-launcher", "a campaign site, a posting agent, a Claude skill"),
+             ("NOV 2026", "CHOUDHARY OS, repo-launcher, Kontey Insights", "a campaign site, a Claude skill, an analytics extension"),
              ("NOW", "B.Tech, class of 2029", "AI engineering in progress"),
              ("2027", "Goal: Google Summer of Code", "next stop")]
     b += P("M110 190 V700", extra=f'stroke="{DESERT[0]}" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"')
@@ -347,7 +407,7 @@ def route():
     b += P("M960 760 Q1100 670 1280 700 V760Z", DESERT[6]) + pampas(1120, 710, 1.15, 4) + pampas(1210, 730, .8, 9)
     b += P("M1040 640 q-42 40 -30 90 q6 30 62 30 q56 0 62 -30 q12 -50 -30 -90 q-6 -18 4 -30 h-72 q10 12 4 30Z", DESERT[1])
     b += f'<g class="float">{cat(952, 300, .8, head=DESERT[0], ink=DESERT[9], lens1=DESERT[5], lens2=DESERT[8], uid="r")}</g>'
-    save("route.svg", W, H, b, "The road so far. " + " ".join(f"{a}: {c}." for a, c, _ in stops))
+    save("route-v2.svg", W, H, b, "The road so far. " + " ".join(f"{a}: {c}." for a, c, _ in stops))
 
 # ---------------------------------------------------------------- footer (houndstooth + marquee)
 def footer():
@@ -377,7 +437,7 @@ header(4, "my", "route", "#F3D5B5", "#E7BC91", DESERT[9], DESERT[6])
 header(5, "live", "stats", "#BFD6F6", "#9DBDEB", OCEAN[0], NEON[6])
 header(6, "say", "hello", "#1D6B4A", "#0F4A33", CREAM, "#55A630")
 card("c-issuelens.svg", "IssueLens", ["Paste a GitHub issue, get a beginner", "contribution guide from the real code"], "PYTHON / GEMMA 4 *", "orbit")
-card("c-linkedin.svg", "LinkedIn agent", ["Finds AI news, writes a post in my", "voice, makes the image, posts at 1 PM"], "CLAUDE CODE / MCP", "boho")
+card("c-insights.svg", "Kontey Insights", ["Chrome extension for creator analytics:", "engagement, best times, top posts"], "MANIFEST V3 / IN PROGRESS", "boho")
 featured()
 telemetry(); route(); footer()
 for args in [("linkedin", "LinkedIn", OCEAN[2], CREAM), ("youtube", "YouTube", NEON[0], CREAM), ("instagram", "Instagram", NEON[2], CREAM),
