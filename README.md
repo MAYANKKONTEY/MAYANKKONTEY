@@ -15,7 +15,7 @@
 <img src="./assets/h1.svg" width="100%" alt="01 Whoami">
 
 <p align="center">
-  <img src="./assets/neofetch.svg" width="100%" alt="neofetch for mayank@kontey. OS: B.Tech student, class of 2029. Host: NIAT and NxtWave. Uptime: shipping since Feb 2026. Kernel: AI engineering. Shell: Claude Code. Code: Python, C++, JavaScript, Swift. AI: Claude API, Gemma, RAG, MCP. Editors: Premiere Pro, After Effects, Figma. Hobbies: anime, video edits, design. Motto: Complex in. Clear out. GitHub: 34 public repos, 87 commits in 2026.">
+  <img src="./assets/neofetch.svg" width="100%" alt="neofetch for mayank@kontey. OS: B.Tech student, class of 2029. Host: NIAT and NxtWave. Uptime: shipping since Feb 2026. Kernel: AI engineering. Shell: Claude Code. Code: TypeScript, Python, JavaScript, C++, Swift. AI: Claude API, Gemma, RAG, MCP. Editors: Premiere Pro, After Effects, Figma. Hobbies: anime, video edits, design. Motto: Complex in. Clear out. GitHub: 36 public repos, 148 commits in 2026.">
 </p>
 
 <img src="./assets/h2.svg" width="100%" alt="02 selected work">
@@ -45,7 +45,7 @@
 <img src="./assets/h3.svg" width="100%" alt="03 the numbers">
 
 <p align="center">
-  <img src="./assets/telemetry.svg" width="100%" alt="Telemetry. Language mix by file size: Python 62%, JavaScript 17%, HTML 16%, CSS 5%. Commits per month in 2026, rising to a peak of 33 in November. 34 public repos, 16 own projects, 87 commits in 2026, 2 live demos.">
+  <img src="./assets/telemetry.svg" width="100%" alt="Snapshot, 12 Dec 2026. Languages by file size in own public repos: TypeScript 49.8%, Python 32.2%, HTML 8.1%, JavaScript 7.4%, CSS 2.4%. Commits per month, February to December 2026: 11, 11, 0, 0, 1, 6, 3, 4, 12, 33, 67. 148 commits, 40 of them authored by Claude. 36 public repos, 18 not forks, 2 live demos.">
 </p>
 
 <img src="./assets/h4.svg" width="100%" alt="04 my route">

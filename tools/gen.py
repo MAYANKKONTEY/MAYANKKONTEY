@@ -1,6 +1,6 @@
 """Builds every SVG for the profile README.  Run: python3 gen.py <google-fonts-dir> <output-dir> <folder-with-Konteycodey-and-ReNWire-clones>
 Text is converted to vector paths (GitHub blocks web fonts); textures are generated, then embedded."""
-import base64, io, math, random, sys, os
+import base64, io, json, math, random, sys, os
 from functools import lru_cache
 import numpy as np
 from PIL import Image
@@ -347,28 +347,36 @@ def featured():
 
 # ---------------------------------------------------------------- telemetry (Pixel + Neon)
 def telemetry():
+    s = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stats.json")))
     W, H = 1280, 560
     b = bg(W, H, texture("linen", W, H, NEON[6], NEON[5], 31, .35))
-    b += T("Pixel Stats", "pixel", 68, 60, 96, "#FFFFFF") + T("snapshot: 8 Dec 2026", "pixel", 24, 1220, 90, NEON[9], "end")
-    b += T("LANGUAGE MIX / BY FILE SIZE", "pixel", 22, 60, 165, NEON[9])
-    for i, (lang, pct, col) in enumerate([("python", 62, NEON[0]), ("javascript", 17, NEON[9]), ("html", 16, SPRING[9]), ("css", 5, DESERT[2])]):
-        y = 195 + i*80
-        b += T(lang, "pixel", 26, 60, y + 14, "#FFFFFF") + T(f"{pct}%", "pixel", 26, 420, y + 14, col, "end")
+    b += T("Pixel Stats", "pixel", 68, 60, 96, "#FFFFFF") + T("snapshot: " + s["date"], "pixel", 24, 1220, 90, NEON[9], "end")
+    b += T("LANGUAGE MIX / BY FILE SIZE", "pixel", 22, 60, 155, NEON[9])
+    for i, ((lang, pct), col) in enumerate(zip(s["languages"], [NEON[0], NEON[9], SPRING[9], DESERT[2], SPRING[4]])):
+        y = 180 + i*68
+        b += T(lang, "pixel", 25, 60, y + 14, "#FFFFFF") + T(f"{pct}%", "pixel", 25, 420, y + 14, col, "end")
         for c in range(20):                       # 20 blocks of 5%
-            on = c < round(pct / 5)
-            b += R(60 + c*18, y + 26, 15, 22, col if on else "#1C0A5E", 2)
-    b += T("COMMITS / MONTH / 2026", "pixel", 22, 480, 165, NEON[9])
-    months = "F M A M J J A S O N D".split()
-    for i, (m, v) in enumerate(zip(months, [8, 8, 0, 0, 1, 5, 0, 4, 12, 33, 16])):
+            b += R(60 + c*18, y + 24, 15, 20, col if c < max(1, round(pct / 5)) else "#1C0A5E", 2)
+    b += T("COMMITS / MONTH / 2026", "pixel", 22, 480, 155, NEON[9])
+    b += T(f"includes {s['by_claude']} authored by Claude", "pixel", 18, 480, 182, "#FFFFFF")
+    top = max(s["months"])
+    for i, (m, v) in enumerate(zip("F M A M J J A S O N D".split(), s["months"])):
         x = 484 + i*38
-        for k in range(max(math.ceil(v / 1.5), 0)):
-            b += R(x, 466 - k*12, 30, 10, NEON[0] if v == 33 else NEON[8], 1)
+        for k in range(max(1, round(v / top * 21)) if v else 0):
+            b += R(x, 466 - k*12, 30, 10, NEON[0] if v == top else NEON[8], 1)
         b += T(m, "pixel", 20, x + 15, 508, "#FFFFFF", "middle") + T(str(v), "pixel", 18, x + 15, 530, NEON[9], "middle")
-    for i, (num, lab) in enumerate([("34", "PUBLIC REPOS"), ("16", "OWN PROJECTS"), ("87", "COMMITS IN 2026"), ("2", "LIVE DEMOS")]):
+    tiles = [(s["public_repos"], "PUBLIC REPOS"), (s["own_repos"], "OWN REPOS"), (s["commits"], "COMMITS IN 2026"), (s["live_demos"], "LIVE DEMOS")]
+    for i, (num, lab) in enumerate(tiles):
         y = 150 + i*98
         b += R(946, y, 280, 84, "#1C0A5E", 6) + R(946, y, 8, 84, NEON[0])
-        b += T(num, "pixel", 56, 974, y + 60, SPRING[9]) + T(lab, "pixel", 19, 1064, y + 51, "#FFFFFF")
-    save("telemetry.svg", W, H, b, "Snapshot, 8 Dec 2026. Languages by file size: Python 62%, JavaScript 17%, HTML 16%, CSS 5%. Commits per month Feb to Dec 2026: 8, 8, 0, 0, 1, 5, 0, 4, 12, 33, 16. 34 public repos, 16 own projects, 87 commits, 2 live demos.")
+        b += T(str(num), "pixel", fit(str(num), "pixel", 56, 76), 970, y + 60, SPRING[9]) + T(lab, "pixel", 19, 1064, y + 51, "#FFFFFF")
+    save("telemetry.svg", W, H, b, alt_text(s))
+
+def alt_text(s):
+    langs = ", ".join(f"{n} {p}%" for n, p in s["languages"])
+    months = ", ".join(map(str, s["months"]))
+    return (f"Snapshot, {s['date']}. Languages by file size in own public repos: {langs}. Commits per month, February to December 2026: {months}. "
+            f"{s['commits']} commits, {s['by_claude']} of them authored by Claude. {s['public_repos']} public repos, {s['own_repos']} not forks, {s['live_demos']} live demos.")
 
 # ---------------------------------------------------------------- route (Boho + Desert + paper)
 def pampas(x, y, s, seed):
