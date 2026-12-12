@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="64" viewBox="0 0 96 64" role="img" aria-label="X"><title>X</title><style>
+.spin{animation:spin 8s linear infinite;transform-box:fill-box;transform-origin:center}
+.float{animation:float 5s ease-in-out infinite}
+.tw{animation:tw 2.4s ease-in-out infinite}
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+.mq{animation:mq 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes tw{50%{opacity:.15}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mq{to{transform:translateX(-640px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs><clipPath id="c"><rect width="96" height="64" rx="32"/></clipPath></defs><g clip-path="url(#c)"><rect x="0" y="0" width="96" height="64" rx="0" fill="#111A16" /><rect x="8" y="6" width="80" height="18" rx="9" fill="#FFFFFF" opacity=".18"/><g fill="#FFF8E7" ><path transform="translate(37.8 43.0) scale(0.03000 -0.03000)" d="M52 210Q89 259 134.0 294.5Q179 330 234 364Q209 392 179.5 414.0Q150 436 120.5 459.5Q91 483 64 515Q38 548 28.0 584.5Q18 621 28.5 655.0Q39 689 72 711Q108 736 145.0 729.5Q182 723 215.0 694.5Q248 666 272 623Q294 585 315.0 550.5Q336 516 356 487Q383 513 395.0 536.5Q407 560 416.5 588.0Q426 616 444 653Q459 685 485.5 704.5Q512 724 545.0 727.0Q578 730 610 710Q642 691 652.5 657.5Q663 624 653.5 586.0Q644 548 616 514Q584 476 538.5 446.5Q493 417 443 394Q493 348 540.0 307.0Q587 266 625 212Q663 158 660.5 103.0Q658 48 611 17Q562 -14 510.0 5.0Q458 24 419 82Q381 140 356.5 182.5Q332 225 309 263Q301 243 295.5 217.0Q290 191 280.5 157.0Q271 123 249 78Q231 39 199.0 18.5Q167 -2 130.0 -0.5Q93 1 59 26Q31 48 22.5 79.5Q14 111 22.0 145.5Q30 180 52 210Z"/></g></g></svg>
