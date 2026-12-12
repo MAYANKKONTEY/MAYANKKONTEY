@@ -15,7 +15,7 @@
 <img src="./assets/h1.svg" width="100%" alt="01 Whoami">
 
 <p align="center">
-  <img src="./assets/neofetch.svg" width="100%" alt="neofetch for mayank@kontey. OS: Programmer. Host: building in public. Uptime: shipping since Feb 2026. Kernel: AI engineering. Code: TypeScript, Python, JavaScript, C++, Swift. Stack: React, Expo, Supabase, Streamlit. AI: Claude API, Gemma, RAG, MCP. Builds: Chrome extensions, apps, AI tools. Latest: konteyCodey, ReNWire. Motto: Complex in. Clear out. GitHub: 36 public repos, 148 commits in 2026.">
+  <img src="./assets/neofetch-v2.svg" width="100%" alt="neofetch for mayank@kontey. OS: Programmer. Host: building in public. Uptime: shipping since Feb 2026. Kernel: AI engineering. Code: TypeScript, Python, JavaScript, C++, Swift. Stack: React, Expo, Supabase, Streamlit. AI: Claude API, Gemma, RAG, MCP. Builds: Chrome extensions, apps, AI tools. Latest: konteyCodey, ReNWire. Motto: Complex in. Clear out. GitHub: 36 public repos, 148 commits in 2026.">
 </p>
 
 <img src="./assets/h2.svg" width="100%" alt="02 selected work">

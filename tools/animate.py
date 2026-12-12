@@ -77,7 +77,7 @@ def heading(s):
     return s.replace("</svg>", f"<style>{css}</style>{extra}</svg>").replace("<svg ", f"<svg {MARK} ", 1)
 
 os.makedirs(out, exist_ok=True)
-for name, fn in (("neofetch.svg", terminal), ("h1.svg", heading)):
+for name, fn in (("neofetch-v2.svg", terminal), ("h1.svg", heading)):
     s = open(os.path.join(src, name)).read()
     if MARK not in s:
         s = fn(s)
