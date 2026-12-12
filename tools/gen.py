@@ -251,14 +251,14 @@ def hero():
             x += width(ch, "groovy", size)
             n += 1
     b += R(76, 466, 670, 46, "#0B3B2A", 23)
-    for i, line in enumerate(["AI ENGINEER IN PROGRESS", "BUILDING IN PUBLIC", "B.TECH, CLASS OF 2029"]):
+    for i, line in enumerate(["PROGRAMMER", "BUILDING IN PUBLIC", "SHIPPING SINCE FEB 2026"]):
         hidden = ' opacity="0"' if i else ""
         b += f'<g class="say"{hidden} style="animation-delay:{i*3 - (9 if i else 0)}s">{T(line, "monob", 20, 411, 496, SPRING[9], "middle")}</g>'
     for i in range(5):
         for x0 in (104, 678):
             b += R(x0 + i*10, 476, 6, 26, SPRING[6], 3, f'class="eq" style="animation-delay:{(i*.17) % .9:.2f}s"')
     b += star(770, 92, 26, SPRING[9]) + star(806, 140, 12, CREAM, .8) + star(1220, 330, 20, SPRING[8], 1.4)
-    save("hero-v2.svg", W, H, b, "Hi, I'm Mayank Kontey. AI engineer in progress, building in public, B.Tech class of 2029. An animated cat in retro glasses with a spinning record and a disco ball.")
+    save("hero-v3.svg", W, H, b, "Hi, I'm Mayank Kontey. Programmer, building in public, shipping since Feb 2026. An animated cat in retro glasses with a spinning record and a disco ball.")
 
 # ---------------------------------------------------------------- section labels (serif on paper)
 def header(n, em, rest, c1, c2, ink, accent):
@@ -402,7 +402,7 @@ def route():
              ("SEP 2026", "Ganesha: The Divine Quest", "browser runner; art, sound and levels made in code"),
              ("OCT 2026", "IssueLens", "GitHub issue guide on Gemma 4, built for a hackathon demo"),
              ("NOV 2026", "CHOUDHARY OS, repo-launcher, Kontey Insights", "a campaign site, a Claude skill, an analytics extension"),
-             ("NOW", "B.Tech, class of 2029", "AI engineering in progress"),
+             ("NOW", "Building in public", "konteyCodey, ReNWire and what ships next"),
              ("2027", "Goal: Google Summer of Code", "next stop")]
     b += P("M110 190 V700", extra=f'stroke="{DESERT[0]}" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"')
     for i, (when, what, note) in enumerate(stops):
@@ -415,7 +415,7 @@ def route():
     b += P("M960 760 Q1100 670 1280 700 V760Z", DESERT[6]) + pampas(1120, 710, 1.15, 4) + pampas(1210, 730, .8, 9)
     b += P("M1040 640 q-42 40 -30 90 q6 30 62 30 q56 0 62 -30 q12 -50 -30 -90 q-6 -18 4 -30 h-72 q10 12 4 30Z", DESERT[1])
     b += f'<g class="float">{cat(952, 300, .8, head=DESERT[0], ink=DESERT[9], lens1=DESERT[5], lens2=DESERT[8], uid="r")}</g>'
-    save("route-v2.svg", W, H, b, "The road so far. " + " ".join(f"{a}: {c}." for a, c, _ in stops))
+    save("route-v3.svg", W, H, b, "The road so far. " + " ".join(f"{a}: {c}." for a, c, _ in stops))
 
 # ---------------------------------------------------------------- footer (houndstooth + marquee)
 def footer():
@@ -426,11 +426,11 @@ def footer():
     b += T("SHIP IT", "groovy", 150, 640, 160, "#0B3B2A", "middle") + T("every single day", "boho", 72, 640, 228, DESERT[7], "middle")
     b += cat(150, 62, .9, head="#0B3B2A", ink=CREAM, lens1="#F72585", lens2="#4CC9F0", uid="f")
     b += cat(950, 62, .9, head="#0B3B2A", ink=CREAM, lens1="#F72585", lens2="#4CC9F0", uid="g")
-    unit = "AI ENGINEERING * ANIME * VIDEO EDITS * BUILD IN PUBLIC * "
+    unit = "PROGRAMMER * BUILD IN PUBLIC * TYPESCRIPT * PYTHON * "
     s = 18 * 640 / width(unit, "monob", 18)
     one = "".join(T(unit, "monob", s, i*640, 360, CREAM) for i in range(3))
     b += f'<g class="mq">{one}</g>'
-    save("footer.svg", W, H, b, "Ship it, every single day. AI engineering, anime, video edits, build in public.")
+    save("footer-v2.svg", W, H, b, "Ship it, every single day. Programmer, build in public, TypeScript, Python.")
 
 # ---------------------------------------------------------------- link pills
 def pill(slug, label, fill, ink):

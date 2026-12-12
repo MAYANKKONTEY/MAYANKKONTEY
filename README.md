@@ -1,7 +1,7 @@
 <!-- Profile README for @MAYANKKONTEY. All artwork in ./assets is original SVG: text outlined as paths, textures generated in code. -->
 
 <p align="center">
-  <img src="./assets/hero-v2.svg" width="100%" alt="Hi, I'm Mayank Kontey. AI engineer in progress, building in public, B.Tech class of 2029. An animated cat in retro glasses with a spinning record and a disco ball.">
+  <img src="./assets/hero-v3.svg" width="100%" alt="Hi, I'm Mayank Kontey. Programmer, building in public, shipping since Feb 2026.">
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 <img src="./assets/h1.svg" width="100%" alt="01 Whoami">
 
 <p align="center">
-  <img src="./assets/neofetch.svg" width="100%" alt="neofetch for mayank@kontey. OS: B.Tech student, class of 2029. Host: NIAT and NxtWave. Uptime: shipping since Feb 2026. Kernel: AI engineering. Shell: Claude Code. Code: TypeScript, Python, JavaScript, C++, Swift. AI: Claude API, Gemma, RAG, MCP. Editors: Premiere Pro, After Effects, Figma. Hobbies: anime, video edits, design. Motto: Complex in. Clear out. GitHub: 36 public repos, 148 commits in 2026.">
+  <img src="./assets/neofetch.svg" width="100%" alt="neofetch for mayank@kontey. OS: Programmer. Host: building in public. Uptime: shipping since Feb 2026. Kernel: AI engineering. Code: TypeScript, Python, JavaScript, C++, Swift. Stack: React, Expo, Supabase, Streamlit. AI: Claude API, Gemma, RAG, MCP. Builds: Chrome extensions, apps, AI tools. Latest: konteyCodey, ReNWire. Motto: Complex in. Clear out. GitHub: 36 public repos, 148 commits in 2026.">
 </p>
 
 <img src="./assets/h2.svg" width="100%" alt="02 selected work">
@@ -51,7 +51,7 @@
 <img src="./assets/h4.svg" width="100%" alt="04 my route">
 
 <p align="center">
-  <img src="./assets/route-v2.svg" width="100%" alt="The route so far. Feb 2026 first commit. Mar 2026 C and DSA practice. Sep 2026 Ganesha game. Oct 2026 IssueLens. Nov 2026 tools and skills. Now B.Tech, class of 2029. 2027 goal: Google Summer of Code.">
+  <img src="./assets/route-v3.svg" width="100%" alt="The route so far. Feb 2026 first commit. Mar 2026 C and DSA practice. Sep 2026 Ganesha game. Oct 2026 IssueLens. Nov 2026 tools and skills. Now building in public. 2027 goal: Google Summer of Code.">
 </p>
 
 <img src="./assets/h5.svg" width="100%" alt="05 live stats">
@@ -92,5 +92,5 @@
 </details>
 
 <p align="center">
-  <img src="./assets/footer.svg" width="100%" alt="Ship it, every single day. AI engineering, anime, video edits, build in public.">
+  <img src="./assets/footer-v2.svg" width="100%" alt="Ship it, every single day. Programmer, build in public, TypeScript, Python.">
 </p>
