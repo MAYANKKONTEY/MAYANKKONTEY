@@ -77,7 +77,7 @@
   <br>
   <a href="mailto:mayankkontey@gmail.com"><img src="./assets/p-email.svg" height="38" alt="Email"></a>
   <a href="https://discord.gg/HQH9c577"><img src="./assets/p-discord.svg" height="38" alt="Discord"></a>
-  <a href="https://reddit.com/user/TixONTEY"><img src="./assets/p-reddit.svg" height="38" alt="Reddit"></a>
+  <a href="https://www.reddit.com/user/Both_End7781/"><img src="./assets/p-reddit.svg" height="38" alt="Reddit"></a>
 </p>
 
 <details>
