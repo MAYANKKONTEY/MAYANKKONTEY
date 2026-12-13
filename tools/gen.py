@@ -1,4 +1,4 @@
-"""Builds every SVG for the profile README.  Run: python3 gen.py <google-fonts-dir> <output-dir> <folder-with-Konteycodey-and-ReNWire-clones>
+"""Builds every SVG for the profile README.  Run: python3 gen.py <google-fonts-dir> <output-dir> <folder-with-Konteycodey-ReNWire-and-reelverse-clones>
 Text is converted to vector paths (GitHub blocks web fonts); textures are generated, then embedded."""
 import base64, io, json, math, random, sys, os
 from functools import lru_cache
@@ -348,6 +348,36 @@ def featured():
     b += pic(shot(os.path.join(SHOTS, "ReNWire/assets/readme/hero.png"), 640), 600, 17, .8, 30)
     save("f-renwire.svg", W, H, b, "ReNWire. A private habit-quitting coach with no shame and no streak that resets to zero, for iPhone, Android and web.")
 
+# ---------------------------------------------------------------- featured: KONTEYcaty (repo "reelverse")
+def konteycaty():
+    W, H = 1280, 460
+    repo = os.path.join(SHOTS, "reelverse/assets")
+    fg, accent = "#FFFFFF", "#7CC0FF"
+    b = bg(W, H, texture("linen", W, H, "#023E7D", "#001233", 73, .5))
+    b += R(56, 42, 190, 36, accent, 18) + T("NEW / FEATURED", "monob", 16, 151, 66, "#001233", "middle")
+    logo = base64.b64encode(open(os.path.join(repo, "logo.svg"), "rb").read()).decode()
+    b += f'<g class="float"><image href="data:image/svg+xml;base64,{logo}" x="508" y="28" width="88" height="88"/></g>'
+    b += T("KONTEYcaty", "groovy", fit("KONTEYcaty", "groovy", 100, 540), 54, 176, fg)
+    b += T("Watch anywhere. Know what\u2019s next.", "italic", 36, 56, 226, accent)
+    for i, line in enumerate(["A Chrome extension tracks the movies,", "series and anime you watch. A web app",
+                              "learns your taste and picks what\u2019s next."]):
+        b += T(line, "mono", fit(line, "mono", 20, 540), 56, 280 + i*32, fg)
+    tags = "NEXT.JS / SUPABASE / MANIFEST V3"
+    w = width(tags, "monob", 16) + 40
+    b += R(56, 384, w, 40, "none", 20, f'stroke="{accent}" stroke-width="2"') + T(tags, "monob", 16, 56 + w/2, 410, accent, "middle")
+
+    def crop(name, box, w):                    # poster-free parts of the demo screenshots
+        im = Image.open(os.path.join(repo, name)).convert("RGB").crop(box)
+        h = round(im.height * w / im.width)
+        buf = io.BytesIO()
+        im.resize((round(w * 1.5), round(h * 1.5)), Image.LANCZOS).save(buf, "WEBP", quality=88)
+        return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode(), w, h
+
+    b += pic(crop("screenshot-taste.jpg", (130, 1243, 1453, 1800), 540), 640, 34, 0)
+    b += pic(crop("screenshot-popup.png", (29, 1338, 691, 1710), 390), 844, 228, 1.6)
+    b += star(628, 420, 14, accent) + star(1240, 36, 12, fg, .7) + star(780, 330, 18, accent, 1.3)
+    save("f-konteycaty.svg", W, H, b, "KONTEYcaty. A Chrome extension tracks the movies, series and anime you watch, and a web app learns your taste and picks what is next.")
+
 # ---------------------------------------------------------------- telemetry (Pixel + Neon)
 def telemetry():
     s = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stats.json")))
@@ -451,6 +481,7 @@ card("c-issuelens.svg", "IssueLens", ["Paste a GitHub issue, get a beginner", "c
 card("c-konteysocial.svg", "KonteySocial", ["Post, schedule and grow on Instagram", "from your computer. Free, open source"], "CHROME EXTENSION / MIT", "boho",
      logo=os.path.join(os.path.dirname(os.path.abspath(__file__)), "konteysocial-logo.svg"))
 featured()
+konteycaty()
 telemetry(); route(); footer()
 for args in [("linkedin", "LinkedIn", OCEAN[2], CREAM), ("youtube", "YouTube", NEON[0], CREAM), ("instagram", "Instagram", NEON[2], CREAM),
              ("x", "X", "#111A16", CREAM), ("email", "Email", SPRING[3], "#10240A"), ("discord", "Discord", NEON[7], CREAM),

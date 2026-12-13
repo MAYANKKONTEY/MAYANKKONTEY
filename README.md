@@ -30,6 +30,9 @@
   <a href="https://github.com/MAYANKKONTEY/issue-lens-helpe"><img src="./assets/c-issuelens.svg" width="49%" alt="IssueLens. Paste a GitHub issue, get a beginner contribution guide from the real code. Python and Gemma 4. Live."></a>
   <a href="https://github.com/MAYANKKONTEY/KonteySocial"><img src="./assets/c-konteysocial.svg" width="49%" alt="KonteySocial. A free, open-source Chrome extension to post, schedule and grow on Instagram from your computer."></a>
 </p>
+<p align="center">
+  <img src="./assets/f-konteycaty.svg" width="100%" alt="KONTEYcaty: a Chrome extension and web app that track the movies, series and anime you watch and recommend what to watch next">
+</p>
 
 <p align="center">
   <sub>
