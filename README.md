@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/mayank-choudhary-14393835b/"><img src="./assets/p-linkedin.svg" height="38" alt="LinkedIn"></a>
-  <a href="https://youtube.com/@Mayankkontey"><img src="./assets/p-youtube.svg" height="38" alt="YouTube"></a>
+  <a href="https://www.youtube.com/@AIPROMPTMAYANK/shorts"><img src="./assets/p-youtube.svg" height="38" alt="YouTube"></a>
   <a href="https://www.instagram.com/ai.promptmayank/"><img src="./assets/p-instagram.svg" height="38" alt="Instagram"></a>
   <a href="https://x.com/MayankQuantum"><img src="./assets/p-x.svg" height="38" alt="X"></a>
   <a href="mailto:mayankkontey@gmail.com"><img src="./assets/p-email.svg" height="38" alt="Email"></a>
@@ -73,7 +73,7 @@
   <a href="https://www.linkedin.com/in/mayank-choudhary-14393835b/"><img src="./assets/p-linkedin.svg" height="38" alt="LinkedIn"></a>
   <a href="https://x.com/MayankQuantum"><img src="./assets/p-x.svg" height="38" alt="X"></a>
   <a href="https://www.instagram.com/ai.promptmayank/"><img src="./assets/p-instagram.svg" height="38" alt="Instagram"></a>
-  <a href="https://youtube.com/@Mayankkontey"><img src="./assets/p-youtube.svg" height="38" alt="YouTube"></a>
+  <a href="https://www.youtube.com/@AIPROMPTMAYANK/shorts"><img src="./assets/p-youtube.svg" height="38" alt="YouTube"></a>
   <br>
   <a href="mailto:mayankkontey@gmail.com"><img src="./assets/p-email.svg" height="38" alt="Email"></a>
   <a href="https://discord.gg/HQH9c577"><img src="./assets/p-discord.svg" height="38" alt="Discord"></a>
